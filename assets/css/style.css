@@ -1,154 +1,191 @@
-*{
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    color-scheme: dark;
+    --fundo: #111111;
+    --superficie: #1b1b1b;
+    --texto: #ffffff;
+    --suave: #c8c8c8;
+    --vermelho: #f90000;
+    --linha: #383838;
+    --espaco: clamp(1rem, 4vw, 2.5rem);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { scroll-padding-top: 1rem; }
+body {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    min-width: 0;
+    color: var(--texto);
+    background: var(--fundo) url("../imagens/fundo.png") center top / cover fixed;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #ffb0a8; outline-offset: 3px; }
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem .75rem;
+    padding: .65rem var(--espaco);
+    background: #111111ed;
+    border-bottom: 1px solid var(--linha);
+}
+.logo { display: grid; place-items: center; min-width: 48px; min-height: 48px; }
+.logo img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+.menu, .sociais {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .125rem .375rem;
+    min-width: 0;
+}
+.menu { order: 3; flex: 1 0 100%; }
+.menu a, .sociais a, .acoes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .5rem .625rem;
+    border-radius: .625rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--suave);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&display=swap');
-
-
-body{
-    background-image: url(assets/imagens/fundo.png);
+.apresentacao {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1rem;
+    padding: clamp(2rem, 7vw, 6rem) var(--espaco);
+    min-height: 65vh;
+    text-align: center;
 }
-
-/* topo */
-.topo{
-    display: flex; /* Utiliza flexbox para layout */   
-    justify-content: space-between; /* Espaça os itens igualmente */
-    align-items: flex-start;    /* Alinha os itens verticalmente ao topo */
-    padding: 20px 40px; /* Adiciona espaçamento interno */
-    position: fixed; /* Fixa o topo no lugar */
-    width: 100%; /* Garante que o topo ocupe toda a largura da tela */
-    top: 0; /* Posiciona o topo no topo da página */
-    z-index: 10; /* Garante que o topo fique acima de outros elementos */
-
+.foto-container {
+    width: min(100%, 36rem);
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: 1rem;
+    box-shadow: 0 14px 36px #0006;
 }
-
-.logo img{
-    width: 50px; /* Define a largura do logo */
-    height: 50px; /* Define a altura do logo */
-    object-fit: cover; /* Garante que a imagem mantenha sua proporção e preencha o espaço definido */
-    animation: surgirLogo 2s ease-out forwards; /* Aplica a animação de surgimento do logo */
-    opacity: 1; /* Define a opacidade inicial do logo como 0 */
-    border-radius: 50%; /* Deixa o logo com formato circular */
-}
-
-
-
-a{
-    color: #ffffff;
-    text-decoration: none; /* Remove o sublinhado dos links */
-    margin: 0 10px; /* Adiciona espaçamento entre os links */
-    font-size: 0.6rem; /* Define um tamanho de fonte menor para os links */
-    text-transform: uppercase; /* Transforma o texto dos links para maiúsculas */
-    display: block; /* Faz os links se comportarem como blocos para facilitar o espaçamento */
-    text-align: left; /* Alinha os links à esquerda */
-}
-
-.sociais a{ 
-    color: #c8c8c8;
-    text-decoration: none; /* Remove o sublinhado dos links */
-    margin: 0 10px; /* Adiciona espaçamento entre os links */
-    font-size: 0.6rem; /* Define um tamanho de fonte menor para os links */
-    margin: -0px -25px; /* Compensa o padding para que o topo ocupe toda a largura da tela */
-    
-}
-
-.menu a{
-    color: #c8c8c8;
-    text-decoration: none; /* Remove o sublinhado dos links */
-    margin: 0 10px; /* Adiciona espaçamento entre os links */
-    font-size: 0.6rem; /* Define um tamanho de fonte menor para os links */
-    text-transform: uppercase; /* Transforma o texto dos links para maiúsculas */
-    display: block; /* Faz os links se comportarem como blocos para facilitar o espaçamento */
-    text-align: right; /* Alinha os links à direita */
-    margin: -0px -25px; /* Compensa o padding para que o topo ocupe toda a largura da tela */
-}
-
-/* INICIO */
-.apresentacao{
-    height: 100vh; /* Define a altura da seção para ocupar toda a altura da tela */
-    display: flex; /* Utiliza flexbox para layout */
-    justify-content: center; /* Centraliza horizontalmente */
-    align-items: center; /* Centraliza verticalmente */
-    padding-top: 3%; /* Adiciona um espaçamento para evitar sobreposição com o topo fixo */
-}
-
-.foto-container{
-    position: relative; /* Define a posição relativa para o container da foto */
-    width: 50%; /* Define a largura da foto */
-    height: 70%; /* Define a altura da foto */
-    overflow: hidden; /* Esconde qualquer parte da imagem que ultrapasse os limites do container */
-}
-
-.foto-bruno{
-    width: 100%; /* Faz a imagem ocupar toda a largura do container */
-    height: 100%; /* Faz a imagem ocupar toda a altura do container */
-    object-fit: cover; /* Garante que a imagem mantenha sua proporção e preencha o container */
-    border-radius: 10px; /* Adiciona bordas arredondadas à foto */
-}
-
-.nome-bruno{
+.foto-bruno { width: 100%; height: auto; }
+.intro-texto { min-width: 0; }
+.nome-bruno {
+    margin: 0;
     font-family: "Sedgwick Ave Display", cursive;
-    position: absolute; /* Define a posição absoluta para o nome */
-    bottom: 45px; /* Posiciona o nome 10px acima da borda inferior do container */
-    left: 0px; /* Posiciona o nome no início do container */
-    width: 100%; /* Faz o nome ocupar toda a largura do container */
-    text-align: center; /* Centraliza o texto do nome */
-    font-size: 4rem; /* Define um tamanho de fonte para o nome */
-    padding: 30px 0; /* Adiciona um espaçamento interno ao redor do nome */
-    color: #ffffff; /* Define a cor do texto do nome como branco */
-    text-shadow: 3px 5px 2px #000000, -3px 10px 11px rgba(249, 0, 0, 0.72);
+    font-size: clamp(2.25rem, 8vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-shadow: 0 2px 12px #000, 0 4px 18px #a0000070;
+    overflow-wrap: anywhere;
+}
+.trabalho-bruno {
+    margin: .5rem 0 0;
+    color: var(--suave);
+    font-family: "New Rocker", system-ui, sans-serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    line-height: 1.4;
+}
+.colecao {
+    padding: clamp(2rem, 6vw, 5rem) var(--espaco);
+    border-top: 1px solid var(--linha);
+    background: var(--superficie);
+}
+.secao-conteudo { width: min(100%, 68rem); margin-inline: auto; }
+.colecao h2 {
+    margin: 0;
+    font-family: "Pirata One", system-ui, sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+}
+.camiseta { background: #202020; }
+.espelho { background: #181818; }
+.tatuagem { background: #080808; }
+.contato { background: #ffd089; color: #17110b; }
+.obra {
+    width: min(100%, 28rem);
+    height: auto;
+    margin-top: 1.25rem;
+    border: 1px solid var(--linha);
+    border-radius: 1rem;
+}
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.acoes a { color: #17110b; border: 1px solid #6e5230; padding-inline: 1rem; }
+
+@media (min-width: 52rem) {
+    .topo { justify-content: space-between; }
+    .menu { order: 0; flex: 0 1 auto; }
+    .apresentacao { min-height: 75vh; }
+}
+@media (max-width: 24rem) {
+    .topo { column-gap: .25rem; }
+    .menu { gap: .125rem; }
+    .menu a, .sociais a { padding-inline: .4rem; }
 }
 
-.trabalho-bruno{
-    font-family: "New Rocker", system-ui;
-    position: absolute; /* Define a posição absoluta para o trabalho */
-    bottom: 10px; /* Posiciona o trabalho 10px acima da borda inferior do container */
-    left: 0px; /* Posiciona o trabalho no início do container */
-    width: 100%; /* Faz o trabalho ocupar toda a largura do container */
-    text-align: center; /* Centraliza o texto do trabalho */
-    font-size: 1.5rem; /* Define um tamanho de fonte para o trabalho */
-    padding: 25px 0; /* Adiciona um espaçamento interno ao redor do trabalho */
-    color: #000000; /* Define a cor do texto do trabalho como branco */
-    text-shadow: 1px 1px 1px #ffffff, -3px 10px 11px
+/* Navegação permanece disponível durante a exploração da página. */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+html { scroll-padding-top: 8rem; }
+.colecao .acoes a {
+    color: var(--texto);
+    border-color: var(--linha);
+    background: #252525;
+}
+.contato .acoes a {
+    color: #17110b;
+    border-color: #6e5230;
+    background: transparent;
+}
+.obra {
+    box-shadow: 0 8px 24px #0004;
+    transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .obra:hover { transform: translateY(-2px); }
+}
+@media (min-width: 52rem) {
+    html { scroll-padding-top: 5rem; }
+    .apresentacao {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(2rem, 6vw, 6rem);
+        max-width: 80rem;
+        margin-inline: auto;
+        text-align: left;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .obra { transition: none; }
+    .obra:hover { transform: none; }
 }
 
-/* camisetas */
-.camiseta{
-    height: 100vh; /* Define a altura da seção para ocupar toda a altura da tela */
-    display: flex; /* Utiliza flexbox para layout */
-    justify-content: center; /* Centraliza horizontalmente */
-    align-items: center; /* Centraliza verticalmente */
-    background-color: #ffffff;
+@media (max-width: 51.999rem) {
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+    }
+    .menu a {
+        padding-inline: .125rem;
+        font-size: .8125rem;
+    }
 }
-/* espelhos */
-.espelho{
-    height: 100vh; /* Define a altura da seção para ocupar toda a altura da tela */
-    display: flex; /* Utiliza flexbox para layout */
-    justify-content: center; /* Centraliza horizontalmente */
-    align-items: center; /* Centraliza verticalmente */
-    background-image: url(/espelho.png);
-    background-color: #1b1b1b;
+.foto-bruno {
+    max-height: 70vh;
+    object-fit: cover;
 }
-/* tatuagens */
-.tatuagem{
-    height: 100vh; /* Define a altura da seção para ocupar toda a altura da tela */
-    display: flex; /* Utiliza flexbox para layout */
-    justify-content: center; /* Centraliza horizontalmente */
-    align-items: center; /* Centraliza verticalmente */
-    background-color: #000;
+.colecao h2 {
+    border-left: 3px solid var(--vermelho);
+    padding-left: .75rem;
 }
-/* contato */
-.contato{
-    height: 100vh; /* Define a altura da seção para ocupar toda a altura da tela */
-    display: flex; /* Utiliza flexbox para layout */
-    justify-content: center; /* Centraliza horizontalmente */
-    align-items: center; /* Centraliza verticalmente */
-    background-color: #ffd089;
-
-}
-
-
-
-

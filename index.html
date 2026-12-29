@@ -3,69 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=New+Rocker&family=Pirata+One&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
-    <!-- css -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/trans.css">
     <link rel="stylesheet" href="assets/css/font.css">
     <link rel="icon" type="image/png" href="assets/imagens/logo.png">
-    <title>𝑩𝒓𝒖𝒏𝒐 𝑻𝒂𝒌𝒂𝒉𝒂𝒈𝒊</title>
+    <title>Bruno Takahagi</title>
 </head>
 <body>
-    <!-- redes socias -->
     <header class="topo">
-        <nav class="sociais">
-            <!-- esquerda -->
+        <a class="logo" href="#inicio" aria-label="Bruno Takahagi, início">
+            <img src="assets/imagens/logo.png" alt="" width="48" height="48">
+        </a>
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="#camiseta">Camisetas</a>
+            <a href="#espelho">Espelhos</a>
+            <a href="#tatuagem">Tatuagem</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <nav class="sociais" aria-label="Redes sociais">
             <a href="https://www.instagram.com/bdark666/">Instagram</a>
-            <a href="wa.me/5511988142299">Whatsapp</a>
-            </nav>
-
-            <!-- centro -->
-            <div class="logo">
-                <a href="#inicio"><img src="assets/imagens/logo.png" alt=""></a>
-            </div>
-
-            <!-- direita -->
-            <nav class="menu">
-                
-                <a href="#camista">Camisetas</a>
-                <a href="#espelho">espelhos</a>
-                <a href="#tatuagem">tatuagem</a>
-                <a href="#contato">Contato</a>
+            <a href="https://wa.me/5511988142299">WhatsApp</a>
+        </nav>
     </header>
-    <!--conteudo-->
-    <section class="apresentacao" id="inicio">
-        <div class="foto-container">
-            <img src="assets/imagens/bruno.jpg" alt="Bruno Takahagi" class="foto-bruno">
-            
-        </div>
-        <H1 class="nome-bruno">Bruno Takahagi</H1>
-        <H2 class="trabalho-bruno">Dark art | Blackwork Fantasy</H2>
-       
-    </section>
-    <section class="camiseta" id="camiseta">
-        camisetas
-    </section>
-    <section class="espelho" id="espelho">
-        espelhos
-    </section>
-    <section class="tatuagem" id="tatuagem">
-        tatuagens
-    </section>
-    <section class="contato" id="contato">
-        contato
-    </section>
-<script src="js/script.js">
-    
-</script>
+    <main>
+        <section class="apresentacao" id="inicio" aria-labelledby="nome">
+            <div class="foto-container">
+                <img src="assets/imagens/bruno.jpg" alt="Bruno Takahagi" class="foto-bruno">
+            </div>
+            <div class="intro-texto">
+                <h1 class="nome-bruno" id="nome">Bruno Takahagi</h1>
+                <p class="trabalho-bruno">Dark art | Blackwork Fantasy</p>
+            </div>
+        </section>
+        <section class="colecao camiseta" id="camiseta" aria-labelledby="titulo-camiseta">
+            <div class="secao-conteudo">
+                <h2 id="titulo-camiseta">Camisetas</h2>
+                <div class="acoes">
+                    <a href="https://wa.me/5511988142299">Consultar pelo WhatsApp</a>
+                </div>
+            </div>
+        </section>
+        <section class="colecao espelho" id="espelho" aria-labelledby="titulo-espelho">
+            <div class="secao-conteudo">
+                <h2 id="titulo-espelho">Espelhos</h2>
+                <img class="obra" src="assets/imagens/espelho.png" alt="Trabalho em espelho">
+            </div>
+        </section>
+        <section class="colecao tatuagem" id="tatuagem" aria-labelledby="titulo-tatuagem">
+            <div class="secao-conteudo">
+                <h2 id="titulo-tatuagem">Tatuagem</h2>
+                <img class="obra" src="assets/imagens/foto deke.jpg" alt="Registro de uma sessão de tatuagem" loading="lazy">
+                <p class="trabalho-bruno">Dark art | Blackwork Fantasy</p>
+            </div>
+        </section>
+        <section class="colecao contato" id="contato" aria-labelledby="titulo-contato">
+            <div class="secao-conteudo">
+                <h2 id="titulo-contato">Contato</h2>
+                <div class="acoes">
+                    <a href="https://www.instagram.com/bdark666/">Instagram</a>
+                    <a href="https://wa.me/5511988142299">WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="assets/js/script.js"></script>
 </body>
-
 </html>
-
-
-
-
 
